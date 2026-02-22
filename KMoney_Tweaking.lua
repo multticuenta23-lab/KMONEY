@@ -34,6 +34,27 @@ LogoHolder.ZIndex = 10
 LogoHolder.Active = true
 LogoHolder.Parent = ScreenGui
 
+local LogoBtn = Instance.new("TextButton")
+LogoBtn.Size = UDim2.new(0, 64, 0, 64)
+LogoBtn.Position = UDim2.new(0.5, -32, 0, 0)
+LogoBtn.BackgroundColor3 = Color3.fromRGB(8, 8, 8)
+LogoBtn.BorderSizePixel = 0
+LogoBtn.Text = "$K"
+LogoBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+LogoBtn.Font = Enum.Font.GothamBold
+LogoBtn.TextSize = 22
+LogoBtn.ZIndex = 10
+LogoBtn.Parent = LogoHolder
+
+local LogoBtnCorner = Instance.new("UICorner")
+LogoBtnCorner.CornerRadius = UDim.new(1, 0)
+LogoBtnCorner.Parent = LogoBtn
+
+local LogoStroke = Instance.new("UIStroke")
+LogoStroke.Color = Color3.fromRGB(255, 255, 255)
+LogoStroke.Thickness = 2
+LogoStroke.Parent = LogoBtn
+
 -- Make logo draggable via mouse anywhere on screen
 local logoDragging = false
 local logoDragStart = nil
@@ -64,27 +85,6 @@ UserInputSvc.InputEnded:Connect(function(input)
         logoDragging = false
     end
 end)
-
-local LogoBtn = Instance.new("TextButton")
-LogoBtn.Size = UDim2.new(0, 64, 0, 64)
-LogoBtn.Position = UDim2.new(0.5, -32, 0, 0)
-LogoBtn.BackgroundColor3 = Color3.fromRGB(8, 8, 8)
-LogoBtn.BorderSizePixel = 0
-LogoBtn.Text = "$K"
-LogoBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-LogoBtn.Font = Enum.Font.GothamBold
-LogoBtn.TextSize = 22
-LogoBtn.ZIndex = 10
-LogoBtn.Parent = LogoHolder
-
-local LogoBtnCorner = Instance.new("UICorner")
-LogoBtnCorner.CornerRadius = UDim.new(1, 0)
-LogoBtnCorner.Parent = LogoBtn
-
-local LogoStroke = Instance.new("UIStroke")
-LogoStroke.Color = Color3.fromRGB(255, 255, 255)
-LogoStroke.Thickness = 2
-LogoStroke.Parent = LogoBtn
 
 -- KMONEY rainbow label (individual letters)
 local rainbowColors = {
